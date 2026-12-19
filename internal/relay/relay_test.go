@@ -23,6 +23,9 @@ type testClient struct {
 	name           string
 	serverPlayerID string
 	serverName     string
+
+	character       string
+	serverCharacter string
 }
 
 func mustParseID(t *testing.T, s string) uuid.UUID {
@@ -58,6 +61,11 @@ func dialRelayWithSettings(t *testing.T, srvURL string, role string, settings js
 
 func dialRelayAs(t *testing.T, srvURL string, role string, name string, settings json.RawMessage) *testClient {
 	t.Helper()
+	return dialRelayFull(t, srvURL, role, name, "", settings)
+}
+
+func dialRelayFull(t *testing.T, srvURL string, role string, name string, character string, settings json.RawMessage) *testClient {
+	t.Helper()
 
 	pc, err := webrtc.NewPeerConnection(webrtc.Configuration{})
 	if err != nil {
@@ -92,7 +100,7 @@ func dialRelayAs(t *testing.T, srvURL string, role string, name string, settings
 	}
 	<-gatherComplete
 
-	reqBody, _ := json.Marshal(offerRequest{SDP: pc.LocalDescription().SDP, Role: role, Name: name, Settings: settings})
+	reqBody, _ := json.Marshal(offerRequest{SDP: pc.LocalDescription().SDP, Role: role, Name: name, Character: character, Settings: settings})
 	resp, err := http.Post(srvURL+"/offer", "application/json", bytes.NewReader(reqBody))
 	if err != nil {
 		t.Fatalf("POST /offer: %v", err)
@@ -123,6 +131,8 @@ func dialRelayAs(t *testing.T, srvURL string, role string, name string, settings
 	tc.name = body.Name
 	tc.serverPlayerID = body.ServerPlayerID
 	tc.serverName = body.ServerName
+	tc.character = body.Character
+	tc.serverCharacter = body.ServerCharacter
 	return tc
 }
 
@@ -165,8 +175,12 @@ func TestRelayPlayerNames(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if string(payload) != want {
-			t.Fatalf("connected frame carries %q, want %q", payload, want)
+		var info playerInfo
+		if err := json.Unmarshal(payload, &info); err != nil {
+			t.Fatalf("connected frame payload %q is not JSON: %v", payload, err)
+		}
+		if info.Name != want || info.Character != "" {
+			t.Fatalf("connected frame carries %+v, want name %q and no character", info, want)
 		}
 	}
 }
@@ -466,4 +480,52 @@ func TestNetsimDoesNotDelayControlFrames(t *testing.T) {
 
 	dialRelay(t, srv.URL, "client")
 	server.recv(t, channelReliableOrdered, 500*time.Millisecond)
+}
+
+func TestRelayCharacterCodes(t *testing.T) {
+	r := New()
+	srv := httptest.NewServer(r.Handler())
+	defer srv.Close()
+
+	server := dialRelayFull(t, srv.URL, "server", "Sam", "MCserver_1-code", nil)
+	if server.character != "MCserver_1-code" {
+		t.Fatalf("server character = %q", server.character)
+	}
+	client := dialRelayFull(t, srv.URL, "client", "Cleo", "MCclient", nil)
+	if client.character != "MCclient" || client.serverCharacter != "MCserver_1-code" {
+		t.Fatalf("client got character %q and server character %q", client.character, client.serverCharacter)
+	}
+	if bare := dialRelay(t, srv.URL, "client"); bare.character != "" {
+		t.Fatalf("a player without a code got %q", bare.character)
+	}
+
+	_, _, payload, err := decodeFrame(server.recv(t, channelReliableOrdered, 5*time.Second))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var info playerInfo
+	if err := json.Unmarshal(payload, &info); err != nil {
+		t.Fatal(err)
+	}
+	if info.Name != "Cleo" || info.Character != "MCclient" {
+		t.Fatalf("connected frame carries %+v", info)
+	}
+}
+
+func TestRelayRejectsInvalidCharacterCodes(t *testing.T) {
+	r := New()
+	srv := httptest.NewServer(r.Handler())
+	defer srv.Close()
+
+	for _, code := range []string{"not-a-code", "MC", "MC has spaces", "MC" + strings.Repeat("a", maxCharacterCodeLength)} {
+		body, _ := json.Marshal(offerRequest{SDP: "v=0", Role: "client", Character: code})
+		resp, err := http.Post(srv.URL+"/offer", "application/json", bytes.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = resp.Body.Close()
+		if resp.StatusCode != http.StatusBadRequest {
+			t.Fatalf("code %.20q: status %d, want 400", code, resp.StatusCode)
+		}
+	}
 }

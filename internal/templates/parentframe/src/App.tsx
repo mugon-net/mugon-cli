@@ -25,6 +25,7 @@ import {
   putNetworkProfile,
   RelayTransport,
 } from "./relay-transport";
+import type { CharacterSource } from "./relay-transport";
 import { SettingsPanel } from "./settings-panel";
 
 const MAX_SIM_CLIENTS = 7;
@@ -36,6 +37,8 @@ export interface MugonConfig {
   jsSdkVersion: string;
   webrtcPort: number;
   gameFramePort: number;
+  characterFilesPort: number;
+  defaultCharacterCode: string;
   settings: SettingDeclaration[];
   settingsValidWhen: string | null;
 }
@@ -48,6 +51,18 @@ type Status =
   | { kind: "error"; message: string };
 
 const CACHE_PREFIX = "mugon-dev-";
+
+// The platform's check of a character code (the server's is the authority).
+const CHARACTER_CODE_PATTERN = /^MC[A-Za-z0-9_-]+$/;
+const MAX_CHARACTER_CODE_LENGTH = 1024;
+const CHARACTER_STORAGE_KEY = "mugon-dev-character";
+
+function isCharacterCode(code: string): boolean {
+  return (
+    code.length <= MAX_CHARACTER_CODE_LENGTH &&
+    CHARACTER_CODE_PATTERN.test(code)
+  );
+}
 
 // The dev server's identifier of the current build; caches of older builds are
 // dropped so a rebuilt game never runs on stale files.
@@ -143,6 +158,21 @@ export function App({ config }: { config: MugonConfig }) {
   const hostTransportRef = useRef<RelayTransport | null>(null);
 
   const relayUrl = `${location.protocol}//${location.hostname}:${config.webrtcPort}`;
+
+  // This tab's character: `?character=` wins, then what the tab last used (kept
+  // per tab, so two tabs can play as different characters), then the default.
+  const [characterCode, setCharacterCode] = useState(
+    () =>
+      new URLSearchParams(location.search).get("character") ??
+      sessionStorage.getItem(CHARACTER_STORAGE_KEY) ??
+      config.defaultCharacterCode,
+  );
+  const characterCodeValid =
+    characterCode === "" || isCharacterCode(characterCode);
+  const characterSource: CharacterSource = {
+    defaultCode: config.defaultCharacterCode,
+    filesUrl: `${location.protocol}//${location.hostname}:${config.characterFilesPort}/character`,
+  };
 
   const applyNetworkProfile = () => {
     const playerId = hostTransportRef.current?.playerId;
@@ -267,7 +297,9 @@ export function App({ config }: { config: MugonConfig }) {
       const transport = new RelayTransport(
         `${relayUrl}/offer`,
         hostSettings,
+        characterSource,
         new URLSearchParams(location.search).get("name") ?? undefined,
+        characterCode !== "" && characterCodeValid ? characterCode : undefined,
       );
       if (role === "server") hostTransportRef.current = transport;
       const parentframe = new Parentframe({
@@ -437,6 +469,30 @@ export function App({ config }: { config: MugonConfig }) {
                 Start as client
               </button>
             </div>
+            <label
+              style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
+              title="This tab's character: the code you get from the character editor. Empty or invalid uses the default character."
+            >
+              <span>Character code</span>
+              <input
+                type="text"
+                value={characterCode}
+                spellCheck={false}
+                style={{ width: "14rem" }}
+                onChange={(event) => {
+                  setCharacterCode(event.target.value.trim());
+                  sessionStorage.setItem(
+                    CHARACTER_STORAGE_KEY,
+                    event.target.value.trim(),
+                  );
+                }}
+              />
+            </label>
+            {!characterCodeValid && (
+              <div style={{ color: "#FFD180", fontSize: "0.8rem" }}>
+                Not a character code; the default character is used.
+              </div>
+            )}
             <label
               style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
               title="Extra game instances that join the host as clients, shown as tiles under the game"

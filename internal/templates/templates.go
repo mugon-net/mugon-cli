@@ -23,7 +23,37 @@ var projectTemplatesFS embed.FS
 //go:embed all:parentframe/out
 var ParentframeFS embed.FS
 
-func ParentframeFileSystem(projectConfig model.ProjectConfig, mainFramePort int, gameFramePort int, webrtcPort int) (http.FileSystem, error) {
+// The platform's default character, baked by scripts/gen-default-character.sh. `mugon dev` hands these files
+// to every dev player, whatever character code they chose.
+//
+//go:embed character/default.code character/default.glb character/default.webp
+var defaultCharacterFS embed.FS
+
+// DefaultCharacterCode is the character code every dev tab starts with.
+func DefaultCharacterCode() string {
+	code, err := defaultCharacterFS.ReadFile("character/default.code")
+	if err != nil {
+		panic(err)
+	}
+	return strings.TrimSpace(string(code))
+}
+
+// Names of the default character's files, served by `mugon dev` under /character/.
+const (
+	DefaultCharacterModelFile   = "default.glb"
+	DefaultCharacterMugshotFile = "default.webp"
+)
+
+// DefaultCharacterFile returns the contents of one of the default character's baked files.
+func DefaultCharacterFile(name string) ([]byte, bool) {
+	if name != DefaultCharacterModelFile && name != DefaultCharacterMugshotFile {
+		return nil, false
+	}
+	content, err := defaultCharacterFS.ReadFile("character/" + name)
+	return content, err == nil
+}
+
+func ParentframeFileSystem(projectConfig model.ProjectConfig, mainFramePort int, gameFramePort int, webrtcPort int, characterFilesPort int) (http.FileSystem, error) {
 	parentframeSubFS, err := fs.Sub(ParentframeFS, "parentframe/out")
 	if err != nil {
 		return nil, err
@@ -52,6 +82,8 @@ func ParentframeFileSystem(projectConfig model.ProjectConfig, mainFramePort int,
 		"MainFramePort":          fmt.Sprint(mainFramePort),
 		"GameFramePort":          fmt.Sprint(gameFramePort),
 		"WebrtcPort":             fmt.Sprint(webrtcPort),
+		"CharacterFilesPort":     fmt.Sprint(characterFilesPort),
+		"DefaultCharacterCode":   DefaultCharacterCode(),
 	}
 	return NewTemplateFS(parentframeSubFS, data), nil
 }

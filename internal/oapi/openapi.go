@@ -46,387 +46,6 @@ func (e AddFriendResponseStatusEnum) Valid() bool {
 	}
 }
 
-// Defines values for AvataaarsOptionsDTOAccessories.
-const (
-	AvataaarsOptionsDTOAccessoriesEyepatch       AvataaarsOptionsDTOAccessories = "eyepatch"
-	AvataaarsOptionsDTOAccessoriesKurt           AvataaarsOptionsDTOAccessories = "kurt"
-	AvataaarsOptionsDTOAccessoriesPrescription01 AvataaarsOptionsDTOAccessories = "prescription01"
-	AvataaarsOptionsDTOAccessoriesPrescription02 AvataaarsOptionsDTOAccessories = "prescription02"
-	AvataaarsOptionsDTOAccessoriesRound          AvataaarsOptionsDTOAccessories = "round"
-	AvataaarsOptionsDTOAccessoriesSunglasses     AvataaarsOptionsDTOAccessories = "sunglasses"
-	AvataaarsOptionsDTOAccessoriesWayfarers      AvataaarsOptionsDTOAccessories = "wayfarers"
-)
-
-// Valid indicates whether the value is a known member of the AvataaarsOptionsDTOAccessories enum.
-func (e AvataaarsOptionsDTOAccessories) Valid() bool {
-	switch e {
-	case AvataaarsOptionsDTOAccessoriesEyepatch:
-		return true
-	case AvataaarsOptionsDTOAccessoriesKurt:
-		return true
-	case AvataaarsOptionsDTOAccessoriesPrescription01:
-		return true
-	case AvataaarsOptionsDTOAccessoriesPrescription02:
-		return true
-	case AvataaarsOptionsDTOAccessoriesRound:
-		return true
-	case AvataaarsOptionsDTOAccessoriesSunglasses:
-		return true
-	case AvataaarsOptionsDTOAccessoriesWayfarers:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AvataaarsOptionsDTOClothing.
-const (
-	AvataaarsOptionsDTOClothingBlazerAndShirt   AvataaarsOptionsDTOClothing = "blazerAndShirt"
-	AvataaarsOptionsDTOClothingBlazerAndSweater AvataaarsOptionsDTOClothing = "blazerAndSweater"
-	AvataaarsOptionsDTOClothingCollarAndSweater AvataaarsOptionsDTOClothing = "collarAndSweater"
-	AvataaarsOptionsDTOClothingGraphicShirt     AvataaarsOptionsDTOClothing = "graphicShirt"
-	AvataaarsOptionsDTOClothingHoodie           AvataaarsOptionsDTOClothing = "hoodie"
-	AvataaarsOptionsDTOClothingOverall          AvataaarsOptionsDTOClothing = "overall"
-	AvataaarsOptionsDTOClothingShirtCrewNeck    AvataaarsOptionsDTOClothing = "shirtCrewNeck"
-	AvataaarsOptionsDTOClothingShirtScoopNeck   AvataaarsOptionsDTOClothing = "shirtScoopNeck"
-	AvataaarsOptionsDTOClothingShirtVNeck       AvataaarsOptionsDTOClothing = "shirtVNeck"
-)
-
-// Valid indicates whether the value is a known member of the AvataaarsOptionsDTOClothing enum.
-func (e AvataaarsOptionsDTOClothing) Valid() bool {
-	switch e {
-	case AvataaarsOptionsDTOClothingBlazerAndShirt:
-		return true
-	case AvataaarsOptionsDTOClothingBlazerAndSweater:
-		return true
-	case AvataaarsOptionsDTOClothingCollarAndSweater:
-		return true
-	case AvataaarsOptionsDTOClothingGraphicShirt:
-		return true
-	case AvataaarsOptionsDTOClothingHoodie:
-		return true
-	case AvataaarsOptionsDTOClothingOverall:
-		return true
-	case AvataaarsOptionsDTOClothingShirtCrewNeck:
-		return true
-	case AvataaarsOptionsDTOClothingShirtScoopNeck:
-		return true
-	case AvataaarsOptionsDTOClothingShirtVNeck:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AvataaarsOptionsDTOEyebrows.
-const (
-	AvataaarsOptionsDTOEyebrowsAngry                AvataaarsOptionsDTOEyebrows = "angry"
-	AvataaarsOptionsDTOEyebrowsAngryNatural         AvataaarsOptionsDTOEyebrows = "angryNatural"
-	AvataaarsOptionsDTOEyebrowsDefault              AvataaarsOptionsDTOEyebrows = "default"
-	AvataaarsOptionsDTOEyebrowsDefaultNatural       AvataaarsOptionsDTOEyebrows = "defaultNatural"
-	AvataaarsOptionsDTOEyebrowsFlatNatural          AvataaarsOptionsDTOEyebrows = "flatNatural"
-	AvataaarsOptionsDTOEyebrowsFrownNatural         AvataaarsOptionsDTOEyebrows = "frownNatural"
-	AvataaarsOptionsDTOEyebrowsRaisedExcited        AvataaarsOptionsDTOEyebrows = "raisedExcited"
-	AvataaarsOptionsDTOEyebrowsRaisedExcitedNatural AvataaarsOptionsDTOEyebrows = "raisedExcitedNatural"
-	AvataaarsOptionsDTOEyebrowsSadConcerned         AvataaarsOptionsDTOEyebrows = "sadConcerned"
-	AvataaarsOptionsDTOEyebrowsSadConcernedNatural  AvataaarsOptionsDTOEyebrows = "sadConcernedNatural"
-	AvataaarsOptionsDTOEyebrowsUnibrowNatural       AvataaarsOptionsDTOEyebrows = "unibrowNatural"
-	AvataaarsOptionsDTOEyebrowsUpDown               AvataaarsOptionsDTOEyebrows = "upDown"
-	AvataaarsOptionsDTOEyebrowsUpDownNatural        AvataaarsOptionsDTOEyebrows = "upDownNatural"
-)
-
-// Valid indicates whether the value is a known member of the AvataaarsOptionsDTOEyebrows enum.
-func (e AvataaarsOptionsDTOEyebrows) Valid() bool {
-	switch e {
-	case AvataaarsOptionsDTOEyebrowsAngry:
-		return true
-	case AvataaarsOptionsDTOEyebrowsAngryNatural:
-		return true
-	case AvataaarsOptionsDTOEyebrowsDefault:
-		return true
-	case AvataaarsOptionsDTOEyebrowsDefaultNatural:
-		return true
-	case AvataaarsOptionsDTOEyebrowsFlatNatural:
-		return true
-	case AvataaarsOptionsDTOEyebrowsFrownNatural:
-		return true
-	case AvataaarsOptionsDTOEyebrowsRaisedExcited:
-		return true
-	case AvataaarsOptionsDTOEyebrowsRaisedExcitedNatural:
-		return true
-	case AvataaarsOptionsDTOEyebrowsSadConcerned:
-		return true
-	case AvataaarsOptionsDTOEyebrowsSadConcernedNatural:
-		return true
-	case AvataaarsOptionsDTOEyebrowsUnibrowNatural:
-		return true
-	case AvataaarsOptionsDTOEyebrowsUpDown:
-		return true
-	case AvataaarsOptionsDTOEyebrowsUpDownNatural:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AvataaarsOptionsDTOEyes.
-const (
-	AvataaarsOptionsDTOEyesClosed    AvataaarsOptionsDTOEyes = "closed"
-	AvataaarsOptionsDTOEyesCry       AvataaarsOptionsDTOEyes = "cry"
-	AvataaarsOptionsDTOEyesDefault   AvataaarsOptionsDTOEyes = "default"
-	AvataaarsOptionsDTOEyesEyeRoll   AvataaarsOptionsDTOEyes = "eyeRoll"
-	AvataaarsOptionsDTOEyesHappy     AvataaarsOptionsDTOEyes = "happy"
-	AvataaarsOptionsDTOEyesHearts    AvataaarsOptionsDTOEyes = "hearts"
-	AvataaarsOptionsDTOEyesSide      AvataaarsOptionsDTOEyes = "side"
-	AvataaarsOptionsDTOEyesSquint    AvataaarsOptionsDTOEyes = "squint"
-	AvataaarsOptionsDTOEyesSurprised AvataaarsOptionsDTOEyes = "surprised"
-	AvataaarsOptionsDTOEyesWink      AvataaarsOptionsDTOEyes = "wink"
-	AvataaarsOptionsDTOEyesWinkWacky AvataaarsOptionsDTOEyes = "winkWacky"
-	AvataaarsOptionsDTOEyesXDizzy    AvataaarsOptionsDTOEyes = "xDizzy"
-)
-
-// Valid indicates whether the value is a known member of the AvataaarsOptionsDTOEyes enum.
-func (e AvataaarsOptionsDTOEyes) Valid() bool {
-	switch e {
-	case AvataaarsOptionsDTOEyesClosed:
-		return true
-	case AvataaarsOptionsDTOEyesCry:
-		return true
-	case AvataaarsOptionsDTOEyesDefault:
-		return true
-	case AvataaarsOptionsDTOEyesEyeRoll:
-		return true
-	case AvataaarsOptionsDTOEyesHappy:
-		return true
-	case AvataaarsOptionsDTOEyesHearts:
-		return true
-	case AvataaarsOptionsDTOEyesSide:
-		return true
-	case AvataaarsOptionsDTOEyesSquint:
-		return true
-	case AvataaarsOptionsDTOEyesSurprised:
-		return true
-	case AvataaarsOptionsDTOEyesWink:
-		return true
-	case AvataaarsOptionsDTOEyesWinkWacky:
-		return true
-	case AvataaarsOptionsDTOEyesXDizzy:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AvataaarsOptionsDTOFacialHair.
-const (
-	AvataaarsOptionsDTOFacialHairBeardLight      AvataaarsOptionsDTOFacialHair = "beardLight"
-	AvataaarsOptionsDTOFacialHairBeardMajestic   AvataaarsOptionsDTOFacialHair = "beardMajestic"
-	AvataaarsOptionsDTOFacialHairBeardMedium     AvataaarsOptionsDTOFacialHair = "beardMedium"
-	AvataaarsOptionsDTOFacialHairMoustacheFancy  AvataaarsOptionsDTOFacialHair = "moustacheFancy"
-	AvataaarsOptionsDTOFacialHairMoustacheMagnum AvataaarsOptionsDTOFacialHair = "moustacheMagnum"
-)
-
-// Valid indicates whether the value is a known member of the AvataaarsOptionsDTOFacialHair enum.
-func (e AvataaarsOptionsDTOFacialHair) Valid() bool {
-	switch e {
-	case AvataaarsOptionsDTOFacialHairBeardLight:
-		return true
-	case AvataaarsOptionsDTOFacialHairBeardMajestic:
-		return true
-	case AvataaarsOptionsDTOFacialHairBeardMedium:
-		return true
-	case AvataaarsOptionsDTOFacialHairMoustacheFancy:
-		return true
-	case AvataaarsOptionsDTOFacialHairMoustacheMagnum:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AvataaarsOptionsDTOMouth.
-const (
-	AvataaarsOptionsDTOMouthConcerned  AvataaarsOptionsDTOMouth = "concerned"
-	AvataaarsOptionsDTOMouthDefault    AvataaarsOptionsDTOMouth = "default"
-	AvataaarsOptionsDTOMouthDisbelief  AvataaarsOptionsDTOMouth = "disbelief"
-	AvataaarsOptionsDTOMouthEating     AvataaarsOptionsDTOMouth = "eating"
-	AvataaarsOptionsDTOMouthGrimace    AvataaarsOptionsDTOMouth = "grimace"
-	AvataaarsOptionsDTOMouthSad        AvataaarsOptionsDTOMouth = "sad"
-	AvataaarsOptionsDTOMouthScreamOpen AvataaarsOptionsDTOMouth = "screamOpen"
-	AvataaarsOptionsDTOMouthSerious    AvataaarsOptionsDTOMouth = "serious"
-	AvataaarsOptionsDTOMouthSmile      AvataaarsOptionsDTOMouth = "smile"
-	AvataaarsOptionsDTOMouthTongue     AvataaarsOptionsDTOMouth = "tongue"
-	AvataaarsOptionsDTOMouthTwinkle    AvataaarsOptionsDTOMouth = "twinkle"
-	AvataaarsOptionsDTOMouthVomit      AvataaarsOptionsDTOMouth = "vomit"
-)
-
-// Valid indicates whether the value is a known member of the AvataaarsOptionsDTOMouth enum.
-func (e AvataaarsOptionsDTOMouth) Valid() bool {
-	switch e {
-	case AvataaarsOptionsDTOMouthConcerned:
-		return true
-	case AvataaarsOptionsDTOMouthDefault:
-		return true
-	case AvataaarsOptionsDTOMouthDisbelief:
-		return true
-	case AvataaarsOptionsDTOMouthEating:
-		return true
-	case AvataaarsOptionsDTOMouthGrimace:
-		return true
-	case AvataaarsOptionsDTOMouthSad:
-		return true
-	case AvataaarsOptionsDTOMouthScreamOpen:
-		return true
-	case AvataaarsOptionsDTOMouthSerious:
-		return true
-	case AvataaarsOptionsDTOMouthSmile:
-		return true
-	case AvataaarsOptionsDTOMouthTongue:
-		return true
-	case AvataaarsOptionsDTOMouthTwinkle:
-		return true
-	case AvataaarsOptionsDTOMouthVomit:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AvataaarsOptionsDTOTop.
-const (
-	AvataaarsOptionsDTOTopBigHair              AvataaarsOptionsDTOTop = "bigHair"
-	AvataaarsOptionsDTOTopBob                  AvataaarsOptionsDTOTop = "bob"
-	AvataaarsOptionsDTOTopBun                  AvataaarsOptionsDTOTop = "bun"
-	AvataaarsOptionsDTOTopCurly                AvataaarsOptionsDTOTop = "curly"
-	AvataaarsOptionsDTOTopCurvy                AvataaarsOptionsDTOTop = "curvy"
-	AvataaarsOptionsDTOTopDreads               AvataaarsOptionsDTOTop = "dreads"
-	AvataaarsOptionsDTOTopDreads01             AvataaarsOptionsDTOTop = "dreads01"
-	AvataaarsOptionsDTOTopDreads02             AvataaarsOptionsDTOTop = "dreads02"
-	AvataaarsOptionsDTOTopFrida                AvataaarsOptionsDTOTop = "frida"
-	AvataaarsOptionsDTOTopFrizzle              AvataaarsOptionsDTOTop = "frizzle"
-	AvataaarsOptionsDTOTopFro                  AvataaarsOptionsDTOTop = "fro"
-	AvataaarsOptionsDTOTopFroBand              AvataaarsOptionsDTOTop = "froBand"
-	AvataaarsOptionsDTOTopHat                  AvataaarsOptionsDTOTop = "hat"
-	AvataaarsOptionsDTOTopHijab                AvataaarsOptionsDTOTop = "hijab"
-	AvataaarsOptionsDTOTopLongButNotTooLong    AvataaarsOptionsDTOTop = "longButNotTooLong"
-	AvataaarsOptionsDTOTopMiaWallace           AvataaarsOptionsDTOTop = "miaWallace"
-	AvataaarsOptionsDTOTopShaggy               AvataaarsOptionsDTOTop = "shaggy"
-	AvataaarsOptionsDTOTopShaggyMullet         AvataaarsOptionsDTOTop = "shaggyMullet"
-	AvataaarsOptionsDTOTopShavedSides          AvataaarsOptionsDTOTop = "shavedSides"
-	AvataaarsOptionsDTOTopShortCurly           AvataaarsOptionsDTOTop = "shortCurly"
-	AvataaarsOptionsDTOTopShortFlat            AvataaarsOptionsDTOTop = "shortFlat"
-	AvataaarsOptionsDTOTopShortRound           AvataaarsOptionsDTOTop = "shortRound"
-	AvataaarsOptionsDTOTopShortWaved           AvataaarsOptionsDTOTop = "shortWaved"
-	AvataaarsOptionsDTOTopSides                AvataaarsOptionsDTOTop = "sides"
-	AvataaarsOptionsDTOTopStraight01           AvataaarsOptionsDTOTop = "straight01"
-	AvataaarsOptionsDTOTopStraight02           AvataaarsOptionsDTOTop = "straight02"
-	AvataaarsOptionsDTOTopStraightAndStrand    AvataaarsOptionsDTOTop = "straightAndStrand"
-	AvataaarsOptionsDTOTopTheCaesar            AvataaarsOptionsDTOTop = "theCaesar"
-	AvataaarsOptionsDTOTopTheCaesarAndSidePart AvataaarsOptionsDTOTop = "theCaesarAndSidePart"
-	AvataaarsOptionsDTOTopTurban               AvataaarsOptionsDTOTop = "turban"
-	AvataaarsOptionsDTOTopWinterHat02          AvataaarsOptionsDTOTop = "winterHat02"
-	AvataaarsOptionsDTOTopWinterHat03          AvataaarsOptionsDTOTop = "winterHat03"
-	AvataaarsOptionsDTOTopWinterHat04          AvataaarsOptionsDTOTop = "winterHat04"
-	AvataaarsOptionsDTOTopWinterHat1           AvataaarsOptionsDTOTop = "winterHat1"
-)
-
-// Valid indicates whether the value is a known member of the AvataaarsOptionsDTOTop enum.
-func (e AvataaarsOptionsDTOTop) Valid() bool {
-	switch e {
-	case AvataaarsOptionsDTOTopBigHair:
-		return true
-	case AvataaarsOptionsDTOTopBob:
-		return true
-	case AvataaarsOptionsDTOTopBun:
-		return true
-	case AvataaarsOptionsDTOTopCurly:
-		return true
-	case AvataaarsOptionsDTOTopCurvy:
-		return true
-	case AvataaarsOptionsDTOTopDreads:
-		return true
-	case AvataaarsOptionsDTOTopDreads01:
-		return true
-	case AvataaarsOptionsDTOTopDreads02:
-		return true
-	case AvataaarsOptionsDTOTopFrida:
-		return true
-	case AvataaarsOptionsDTOTopFrizzle:
-		return true
-	case AvataaarsOptionsDTOTopFro:
-		return true
-	case AvataaarsOptionsDTOTopFroBand:
-		return true
-	case AvataaarsOptionsDTOTopHat:
-		return true
-	case AvataaarsOptionsDTOTopHijab:
-		return true
-	case AvataaarsOptionsDTOTopLongButNotTooLong:
-		return true
-	case AvataaarsOptionsDTOTopMiaWallace:
-		return true
-	case AvataaarsOptionsDTOTopShaggy:
-		return true
-	case AvataaarsOptionsDTOTopShaggyMullet:
-		return true
-	case AvataaarsOptionsDTOTopShavedSides:
-		return true
-	case AvataaarsOptionsDTOTopShortCurly:
-		return true
-	case AvataaarsOptionsDTOTopShortFlat:
-		return true
-	case AvataaarsOptionsDTOTopShortRound:
-		return true
-	case AvataaarsOptionsDTOTopShortWaved:
-		return true
-	case AvataaarsOptionsDTOTopSides:
-		return true
-	case AvataaarsOptionsDTOTopStraight01:
-		return true
-	case AvataaarsOptionsDTOTopStraight02:
-		return true
-	case AvataaarsOptionsDTOTopStraightAndStrand:
-		return true
-	case AvataaarsOptionsDTOTopTheCaesar:
-		return true
-	case AvataaarsOptionsDTOTopTheCaesarAndSidePart:
-		return true
-	case AvataaarsOptionsDTOTopTurban:
-		return true
-	case AvataaarsOptionsDTOTopWinterHat02:
-		return true
-	case AvataaarsOptionsDTOTopWinterHat03:
-		return true
-	case AvataaarsOptionsDTOTopWinterHat04:
-		return true
-	case AvataaarsOptionsDTOTopWinterHat1:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AvatarTypeEnum.
-const (
-	AvatarTypeEnumAvataaars AvatarTypeEnum = "avataaars"
-	AvatarTypeEnumBottts    AvatarTypeEnum = "bottts"
-	AvatarTypeEnumThumbs    AvatarTypeEnum = "thumbs"
-)
-
-// Valid indicates whether the value is a known member of the AvatarTypeEnum enum.
-func (e AvatarTypeEnum) Valid() bool {
-	switch e {
-	case AvatarTypeEnumAvataaars:
-		return true
-	case AvatarTypeEnumBottts:
-		return true
-	case AvatarTypeEnumThumbs:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for BadgeEnum.
 const (
 	BadgeEnumAlphaTester     BadgeEnum = "AlphaTester"
@@ -448,231 +67,21 @@ func (e BadgeEnum) Valid() bool {
 	}
 }
 
-// Defines values for BotttsOptionsDTOEyes.
+// Defines values for CharacterBakeStatusEnum.
 const (
-	BotttsOptionsDTOEyesBulging      BotttsOptionsDTOEyes = "bulging"
-	BotttsOptionsDTOEyesDizzy        BotttsOptionsDTOEyes = "dizzy"
-	BotttsOptionsDTOEyesEva          BotttsOptionsDTOEyes = "eva"
-	BotttsOptionsDTOEyesFrame1       BotttsOptionsDTOEyes = "frame1"
-	BotttsOptionsDTOEyesFrame2       BotttsOptionsDTOEyes = "frame2"
-	BotttsOptionsDTOEyesGlow         BotttsOptionsDTOEyes = "glow"
-	BotttsOptionsDTOEyesHappy        BotttsOptionsDTOEyes = "happy"
-	BotttsOptionsDTOEyesHearts       BotttsOptionsDTOEyes = "hearts"
-	BotttsOptionsDTOEyesRobocop      BotttsOptionsDTOEyes = "robocop"
-	BotttsOptionsDTOEyesRound        BotttsOptionsDTOEyes = "round"
-	BotttsOptionsDTOEyesRoundFrame01 BotttsOptionsDTOEyes = "roundFrame01"
-	BotttsOptionsDTOEyesRoundFrame02 BotttsOptionsDTOEyes = "roundFrame02"
-	BotttsOptionsDTOEyesSensor       BotttsOptionsDTOEyes = "sensor"
-	BotttsOptionsDTOEyesShade01      BotttsOptionsDTOEyes = "shade01"
+	CharacterBakeStatusEnumDone    CharacterBakeStatusEnum = "done"
+	CharacterBakeStatusEnumFailed  CharacterBakeStatusEnum = "failed"
+	CharacterBakeStatusEnumPending CharacterBakeStatusEnum = "pending"
 )
 
-// Valid indicates whether the value is a known member of the BotttsOptionsDTOEyes enum.
-func (e BotttsOptionsDTOEyes) Valid() bool {
+// Valid indicates whether the value is a known member of the CharacterBakeStatusEnum enum.
+func (e CharacterBakeStatusEnum) Valid() bool {
 	switch e {
-	case BotttsOptionsDTOEyesBulging:
+	case CharacterBakeStatusEnumDone:
 		return true
-	case BotttsOptionsDTOEyesDizzy:
+	case CharacterBakeStatusEnumFailed:
 		return true
-	case BotttsOptionsDTOEyesEva:
-		return true
-	case BotttsOptionsDTOEyesFrame1:
-		return true
-	case BotttsOptionsDTOEyesFrame2:
-		return true
-	case BotttsOptionsDTOEyesGlow:
-		return true
-	case BotttsOptionsDTOEyesHappy:
-		return true
-	case BotttsOptionsDTOEyesHearts:
-		return true
-	case BotttsOptionsDTOEyesRobocop:
-		return true
-	case BotttsOptionsDTOEyesRound:
-		return true
-	case BotttsOptionsDTOEyesRoundFrame01:
-		return true
-	case BotttsOptionsDTOEyesRoundFrame02:
-		return true
-	case BotttsOptionsDTOEyesSensor:
-		return true
-	case BotttsOptionsDTOEyesShade01:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for BotttsOptionsDTOFace.
-const (
-	BotttsOptionsDTOFaceRound01  BotttsOptionsDTOFace = "round01"
-	BotttsOptionsDTOFaceRound02  BotttsOptionsDTOFace = "round02"
-	BotttsOptionsDTOFaceSquare01 BotttsOptionsDTOFace = "square01"
-	BotttsOptionsDTOFaceSquare02 BotttsOptionsDTOFace = "square02"
-	BotttsOptionsDTOFaceSquare03 BotttsOptionsDTOFace = "square03"
-	BotttsOptionsDTOFaceSquare04 BotttsOptionsDTOFace = "square04"
-)
-
-// Valid indicates whether the value is a known member of the BotttsOptionsDTOFace enum.
-func (e BotttsOptionsDTOFace) Valid() bool {
-	switch e {
-	case BotttsOptionsDTOFaceRound01:
-		return true
-	case BotttsOptionsDTOFaceRound02:
-		return true
-	case BotttsOptionsDTOFaceSquare01:
-		return true
-	case BotttsOptionsDTOFaceSquare02:
-		return true
-	case BotttsOptionsDTOFaceSquare03:
-		return true
-	case BotttsOptionsDTOFaceSquare04:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for BotttsOptionsDTOMouth.
-const (
-	BotttsOptionsDTOMouthBite     BotttsOptionsDTOMouth = "bite"
-	BotttsOptionsDTOMouthDiagram  BotttsOptionsDTOMouth = "diagram"
-	BotttsOptionsDTOMouthGrill01  BotttsOptionsDTOMouth = "grill01"
-	BotttsOptionsDTOMouthGrill02  BotttsOptionsDTOMouth = "grill02"
-	BotttsOptionsDTOMouthGrill03  BotttsOptionsDTOMouth = "grill03"
-	BotttsOptionsDTOMouthSmile01  BotttsOptionsDTOMouth = "smile01"
-	BotttsOptionsDTOMouthSmile02  BotttsOptionsDTOMouth = "smile02"
-	BotttsOptionsDTOMouthSquare01 BotttsOptionsDTOMouth = "square01"
-	BotttsOptionsDTOMouthSquare02 BotttsOptionsDTOMouth = "square02"
-)
-
-// Valid indicates whether the value is a known member of the BotttsOptionsDTOMouth enum.
-func (e BotttsOptionsDTOMouth) Valid() bool {
-	switch e {
-	case BotttsOptionsDTOMouthBite:
-		return true
-	case BotttsOptionsDTOMouthDiagram:
-		return true
-	case BotttsOptionsDTOMouthGrill01:
-		return true
-	case BotttsOptionsDTOMouthGrill02:
-		return true
-	case BotttsOptionsDTOMouthGrill03:
-		return true
-	case BotttsOptionsDTOMouthSmile01:
-		return true
-	case BotttsOptionsDTOMouthSmile02:
-		return true
-	case BotttsOptionsDTOMouthSquare01:
-		return true
-	case BotttsOptionsDTOMouthSquare02:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for BotttsOptionsDTOSides.
-const (
-	BotttsOptionsDTOSidesAntenna01        BotttsOptionsDTOSides = "antenna01"
-	BotttsOptionsDTOSidesAntenna02        BotttsOptionsDTOSides = "antenna02"
-	BotttsOptionsDTOSidesCables01         BotttsOptionsDTOSides = "cables01"
-	BotttsOptionsDTOSidesCables02         BotttsOptionsDTOSides = "cables02"
-	BotttsOptionsDTOSidesRound            BotttsOptionsDTOSides = "round"
-	BotttsOptionsDTOSidesSquare           BotttsOptionsDTOSides = "square"
-	BotttsOptionsDTOSidesSquareAssymetric BotttsOptionsDTOSides = "squareAssymetric"
-)
-
-// Valid indicates whether the value is a known member of the BotttsOptionsDTOSides enum.
-func (e BotttsOptionsDTOSides) Valid() bool {
-	switch e {
-	case BotttsOptionsDTOSidesAntenna01:
-		return true
-	case BotttsOptionsDTOSidesAntenna02:
-		return true
-	case BotttsOptionsDTOSidesCables01:
-		return true
-	case BotttsOptionsDTOSidesCables02:
-		return true
-	case BotttsOptionsDTOSidesRound:
-		return true
-	case BotttsOptionsDTOSidesSquare:
-		return true
-	case BotttsOptionsDTOSidesSquareAssymetric:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for BotttsOptionsDTOTexture.
-const (
-	BotttsOptionsDTOTextureCamo01   BotttsOptionsDTOTexture = "camo01"
-	BotttsOptionsDTOTextureCamo02   BotttsOptionsDTOTexture = "camo02"
-	BotttsOptionsDTOTextureCircuits BotttsOptionsDTOTexture = "circuits"
-	BotttsOptionsDTOTextureDirty01  BotttsOptionsDTOTexture = "dirty01"
-	BotttsOptionsDTOTextureDirty02  BotttsOptionsDTOTexture = "dirty02"
-	BotttsOptionsDTOTextureDots     BotttsOptionsDTOTexture = "dots"
-	BotttsOptionsDTOTextureGrunge01 BotttsOptionsDTOTexture = "grunge01"
-	BotttsOptionsDTOTextureGrunge02 BotttsOptionsDTOTexture = "grunge02"
-)
-
-// Valid indicates whether the value is a known member of the BotttsOptionsDTOTexture enum.
-func (e BotttsOptionsDTOTexture) Valid() bool {
-	switch e {
-	case BotttsOptionsDTOTextureCamo01:
-		return true
-	case BotttsOptionsDTOTextureCamo02:
-		return true
-	case BotttsOptionsDTOTextureCircuits:
-		return true
-	case BotttsOptionsDTOTextureDirty01:
-		return true
-	case BotttsOptionsDTOTextureDirty02:
-		return true
-	case BotttsOptionsDTOTextureDots:
-		return true
-	case BotttsOptionsDTOTextureGrunge01:
-		return true
-	case BotttsOptionsDTOTextureGrunge02:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for BotttsOptionsDTOTop.
-const (
-	BotttsOptionsDTOTopAntenna        BotttsOptionsDTOTop = "antenna"
-	BotttsOptionsDTOTopAntennaCrooked BotttsOptionsDTOTop = "antennaCrooked"
-	BotttsOptionsDTOTopBulb01         BotttsOptionsDTOTop = "bulb01"
-	BotttsOptionsDTOTopGlowingBulb01  BotttsOptionsDTOTop = "glowingBulb01"
-	BotttsOptionsDTOTopGlowingBulb02  BotttsOptionsDTOTop = "glowingBulb02"
-	BotttsOptionsDTOTopHorns          BotttsOptionsDTOTop = "horns"
-	BotttsOptionsDTOTopLights         BotttsOptionsDTOTop = "lights"
-	BotttsOptionsDTOTopPyramid        BotttsOptionsDTOTop = "pyramid"
-	BotttsOptionsDTOTopRadar          BotttsOptionsDTOTop = "radar"
-)
-
-// Valid indicates whether the value is a known member of the BotttsOptionsDTOTop enum.
-func (e BotttsOptionsDTOTop) Valid() bool {
-	switch e {
-	case BotttsOptionsDTOTopAntenna:
-		return true
-	case BotttsOptionsDTOTopAntennaCrooked:
-		return true
-	case BotttsOptionsDTOTopBulb01:
-		return true
-	case BotttsOptionsDTOTopGlowingBulb01:
-		return true
-	case BotttsOptionsDTOTopGlowingBulb02:
-		return true
-	case BotttsOptionsDTOTopHorns:
-		return true
-	case BotttsOptionsDTOTopLights:
-		return true
-	case BotttsOptionsDTOTopPyramid:
-		return true
-	case BotttsOptionsDTOTopRadar:
+	case CharacterBakeStatusEnumPending:
 		return true
 	default:
 		return false
@@ -886,195 +295,6 @@ func (e ThumbnailOrientationEnum) Valid() bool {
 	}
 }
 
-// Defines values for ThumbsOptionsDTOBackgroundColor.
-const (
-	ThumbsOptionsDTOBackgroundColorTransparent ThumbsOptionsDTOBackgroundColor = "transparent"
-)
-
-// Valid indicates whether the value is a known member of the ThumbsOptionsDTOBackgroundColor enum.
-func (e ThumbsOptionsDTOBackgroundColor) Valid() bool {
-	switch e {
-	case ThumbsOptionsDTOBackgroundColorTransparent:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ThumbsOptionsDTOEyes.
-const (
-	ThumbsOptionsDTOEyesVariant1W10 ThumbsOptionsDTOEyes = "variant1W10"
-	ThumbsOptionsDTOEyesVariant1W12 ThumbsOptionsDTOEyes = "variant1W12"
-	ThumbsOptionsDTOEyesVariant1W14 ThumbsOptionsDTOEyes = "variant1W14"
-	ThumbsOptionsDTOEyesVariant1W16 ThumbsOptionsDTOEyes = "variant1W16"
-	ThumbsOptionsDTOEyesVariant2W10 ThumbsOptionsDTOEyes = "variant2W10"
-	ThumbsOptionsDTOEyesVariant2W12 ThumbsOptionsDTOEyes = "variant2W12"
-	ThumbsOptionsDTOEyesVariant2W14 ThumbsOptionsDTOEyes = "variant2W14"
-	ThumbsOptionsDTOEyesVariant2W16 ThumbsOptionsDTOEyes = "variant2W16"
-	ThumbsOptionsDTOEyesVariant3W10 ThumbsOptionsDTOEyes = "variant3W10"
-	ThumbsOptionsDTOEyesVariant3W12 ThumbsOptionsDTOEyes = "variant3W12"
-	ThumbsOptionsDTOEyesVariant3W14 ThumbsOptionsDTOEyes = "variant3W14"
-	ThumbsOptionsDTOEyesVariant3W16 ThumbsOptionsDTOEyes = "variant3W16"
-	ThumbsOptionsDTOEyesVariant4W10 ThumbsOptionsDTOEyes = "variant4W10"
-	ThumbsOptionsDTOEyesVariant4W12 ThumbsOptionsDTOEyes = "variant4W12"
-	ThumbsOptionsDTOEyesVariant4W14 ThumbsOptionsDTOEyes = "variant4W14"
-	ThumbsOptionsDTOEyesVariant4W16 ThumbsOptionsDTOEyes = "variant4W16"
-	ThumbsOptionsDTOEyesVariant5W10 ThumbsOptionsDTOEyes = "variant5W10"
-	ThumbsOptionsDTOEyesVariant5W12 ThumbsOptionsDTOEyes = "variant5W12"
-	ThumbsOptionsDTOEyesVariant5W14 ThumbsOptionsDTOEyes = "variant5W14"
-	ThumbsOptionsDTOEyesVariant5W16 ThumbsOptionsDTOEyes = "variant5W16"
-	ThumbsOptionsDTOEyesVariant6W10 ThumbsOptionsDTOEyes = "variant6W10"
-	ThumbsOptionsDTOEyesVariant6W12 ThumbsOptionsDTOEyes = "variant6W12"
-	ThumbsOptionsDTOEyesVariant6W14 ThumbsOptionsDTOEyes = "variant6W14"
-	ThumbsOptionsDTOEyesVariant6W16 ThumbsOptionsDTOEyes = "variant6W16"
-	ThumbsOptionsDTOEyesVariant7W10 ThumbsOptionsDTOEyes = "variant7W10"
-	ThumbsOptionsDTOEyesVariant7W12 ThumbsOptionsDTOEyes = "variant7W12"
-	ThumbsOptionsDTOEyesVariant7W14 ThumbsOptionsDTOEyes = "variant7W14"
-	ThumbsOptionsDTOEyesVariant7W16 ThumbsOptionsDTOEyes = "variant7W16"
-	ThumbsOptionsDTOEyesVariant8W10 ThumbsOptionsDTOEyes = "variant8W10"
-	ThumbsOptionsDTOEyesVariant8W12 ThumbsOptionsDTOEyes = "variant8W12"
-	ThumbsOptionsDTOEyesVariant8W14 ThumbsOptionsDTOEyes = "variant8W14"
-	ThumbsOptionsDTOEyesVariant8W16 ThumbsOptionsDTOEyes = "variant8W16"
-	ThumbsOptionsDTOEyesVariant9W10 ThumbsOptionsDTOEyes = "variant9W10"
-	ThumbsOptionsDTOEyesVariant9W12 ThumbsOptionsDTOEyes = "variant9W12"
-	ThumbsOptionsDTOEyesVariant9W14 ThumbsOptionsDTOEyes = "variant9W14"
-	ThumbsOptionsDTOEyesVariant9W16 ThumbsOptionsDTOEyes = "variant9W16"
-)
-
-// Valid indicates whether the value is a known member of the ThumbsOptionsDTOEyes enum.
-func (e ThumbsOptionsDTOEyes) Valid() bool {
-	switch e {
-	case ThumbsOptionsDTOEyesVariant1W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant1W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant1W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant1W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant2W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant2W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant2W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant2W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant3W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant3W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant3W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant3W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant4W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant4W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant4W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant4W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant5W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant5W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant5W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant5W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant6W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant6W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant6W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant6W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant7W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant7W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant7W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant7W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant8W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant8W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant8W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant8W16:
-		return true
-	case ThumbsOptionsDTOEyesVariant9W10:
-		return true
-	case ThumbsOptionsDTOEyesVariant9W12:
-		return true
-	case ThumbsOptionsDTOEyesVariant9W14:
-		return true
-	case ThumbsOptionsDTOEyesVariant9W16:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ThumbsOptionsDTOFace.
-const (
-	ThumbsOptionsDTOFaceVariant1 ThumbsOptionsDTOFace = "variant1"
-	ThumbsOptionsDTOFaceVariant2 ThumbsOptionsDTOFace = "variant2"
-	ThumbsOptionsDTOFaceVariant3 ThumbsOptionsDTOFace = "variant3"
-	ThumbsOptionsDTOFaceVariant4 ThumbsOptionsDTOFace = "variant4"
-	ThumbsOptionsDTOFaceVariant5 ThumbsOptionsDTOFace = "variant5"
-)
-
-// Valid indicates whether the value is a known member of the ThumbsOptionsDTOFace enum.
-func (e ThumbsOptionsDTOFace) Valid() bool {
-	switch e {
-	case ThumbsOptionsDTOFaceVariant1:
-		return true
-	case ThumbsOptionsDTOFaceVariant2:
-		return true
-	case ThumbsOptionsDTOFaceVariant3:
-		return true
-	case ThumbsOptionsDTOFaceVariant4:
-		return true
-	case ThumbsOptionsDTOFaceVariant5:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ThumbsOptionsDTOMouth.
-const (
-	ThumbsOptionsDTOMouthVariant1 ThumbsOptionsDTOMouth = "variant1"
-	ThumbsOptionsDTOMouthVariant2 ThumbsOptionsDTOMouth = "variant2"
-	ThumbsOptionsDTOMouthVariant3 ThumbsOptionsDTOMouth = "variant3"
-	ThumbsOptionsDTOMouthVariant4 ThumbsOptionsDTOMouth = "variant4"
-	ThumbsOptionsDTOMouthVariant5 ThumbsOptionsDTOMouth = "variant5"
-)
-
-// Valid indicates whether the value is a known member of the ThumbsOptionsDTOMouth enum.
-func (e ThumbsOptionsDTOMouth) Valid() bool {
-	switch e {
-	case ThumbsOptionsDTOMouthVariant1:
-		return true
-	case ThumbsOptionsDTOMouthVariant2:
-		return true
-	case ThumbsOptionsDTOMouthVariant3:
-		return true
-	case ThumbsOptionsDTOMouthVariant4:
-		return true
-	case ThumbsOptionsDTOMouthVariant5:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateFriendStateEnum.
 const (
 	UpdateFriendStateEnumACCEPTED UpdateFriendStateEnum = "ACCEPTED"
@@ -1114,102 +334,34 @@ type ApiKeyDTO struct {
 	Id            openapi_types.UUID  `json:"id"`
 }
 
-// AvataaarsOptionsDTO defines model for AvataaarsOptionsDTO.
-type AvataaarsOptionsDTO struct {
-	Accessories            *AvataaarsOptionsDTOAccessories `json:"accessories,omitempty"`
-	AccessoriesColor       *string                         `json:"accessoriesColor,omitempty"`
-	AccessoriesProbability *int                            `json:"accessoriesProbability,omitempty"`
-	ClothesColor           *string                         `json:"clothesColor,omitempty"`
-	Clothing               *AvataaarsOptionsDTOClothing    `json:"clothing,omitempty"`
-	Eyebrows               *AvataaarsOptionsDTOEyebrows    `json:"eyebrows,omitempty"`
-	Eyes                   *AvataaarsOptionsDTOEyes        `json:"eyes,omitempty"`
-	FacialHair             *AvataaarsOptionsDTOFacialHair  `json:"facialHair,omitempty"`
-	FacialHairColor        *string                         `json:"facialHairColor,omitempty"`
-	FacialHairProbability  *int                            `json:"facialHairProbability,omitempty"`
-	HairColor              *string                         `json:"hairColor,omitempty"`
-	HatColor               *string                         `json:"hatColor,omitempty"`
-	Mouth                  *AvataaarsOptionsDTOMouth       `json:"mouth,omitempty"`
-	SkinColor              *string                         `json:"skinColor,omitempty"`
-	Top                    *AvataaarsOptionsDTOTop         `json:"top,omitempty"`
-}
-
-// AvataaarsOptionsDTOAccessories defines model for AvataaarsOptionsDTO.Accessories.
-type AvataaarsOptionsDTOAccessories string
-
-// AvataaarsOptionsDTOClothing defines model for AvataaarsOptionsDTO.Clothing.
-type AvataaarsOptionsDTOClothing string
-
-// AvataaarsOptionsDTOEyebrows defines model for AvataaarsOptionsDTO.Eyebrows.
-type AvataaarsOptionsDTOEyebrows string
-
-// AvataaarsOptionsDTOEyes defines model for AvataaarsOptionsDTO.Eyes.
-type AvataaarsOptionsDTOEyes string
-
-// AvataaarsOptionsDTOFacialHair defines model for AvataaarsOptionsDTO.FacialHair.
-type AvataaarsOptionsDTOFacialHair string
-
-// AvataaarsOptionsDTOMouth defines model for AvataaarsOptionsDTO.Mouth.
-type AvataaarsOptionsDTOMouth string
-
-// AvataaarsOptionsDTOTop defines model for AvataaarsOptionsDTO.Top.
-type AvataaarsOptionsDTOTop string
-
-// AvatarDTO defines model for AvatarDTO.
-type AvatarDTO struct {
-	Avataaars *AvataaarsOptionsDTO `json:"avataaars,omitempty"`
-	Bottts    *BotttsOptionsDTO    `json:"bottts,omitempty"`
-	General   GeneralOptionsDTO    `json:"general"`
-	Id        openapi_types.UUID   `json:"id"`
-	Thumbs    *ThumbsOptionsDTO    `json:"thumbs,omitempty"`
-	Type      AvatarTypeEnum       `json:"type"`
-}
-
-// AvatarTypeEnum defines model for AvatarTypeEnum.
-type AvatarTypeEnum string
-
 // BadgeEnum defines model for BadgeEnum.
 type BadgeEnum string
-
-// BotttsOptionsDTO defines model for BotttsOptionsDTO.
-type BotttsOptionsDTO struct {
-	BaseColor          *string                  `json:"baseColor,omitempty"`
-	Eyes               *BotttsOptionsDTOEyes    `json:"eyes,omitempty"`
-	EyesProbability    *int                     `json:"eyesProbability,omitempty"`
-	Face               *BotttsOptionsDTOFace    `json:"face,omitempty"`
-	FaceProbability    *int                     `json:"faceProbability,omitempty"`
-	Mouth              *BotttsOptionsDTOMouth   `json:"mouth,omitempty"`
-	MouthProbability   *int                     `json:"mouthProbability,omitempty"`
-	Sides              *BotttsOptionsDTOSides   `json:"sides,omitempty"`
-	SidesProbability   *int                     `json:"sidesProbability,omitempty"`
-	Texture            *BotttsOptionsDTOTexture `json:"texture,omitempty"`
-	TextureProbability *int                     `json:"textureProbability,omitempty"`
-	Top                *BotttsOptionsDTOTop     `json:"top,omitempty"`
-	TopProbability     *int                     `json:"topProbability,omitempty"`
-}
-
-// BotttsOptionsDTOEyes defines model for BotttsOptionsDTO.Eyes.
-type BotttsOptionsDTOEyes string
-
-// BotttsOptionsDTOFace defines model for BotttsOptionsDTO.Face.
-type BotttsOptionsDTOFace string
-
-// BotttsOptionsDTOMouth defines model for BotttsOptionsDTO.Mouth.
-type BotttsOptionsDTOMouth string
-
-// BotttsOptionsDTOSides defines model for BotttsOptionsDTO.Sides.
-type BotttsOptionsDTOSides string
-
-// BotttsOptionsDTOTexture defines model for BotttsOptionsDTO.Texture.
-type BotttsOptionsDTOTexture string
-
-// BotttsOptionsDTOTop defines model for BotttsOptionsDTO.Top.
-type BotttsOptionsDTOTop string
 
 // CdnTokenDTO defines model for CdnTokenDTO.
 type CdnTokenDTO struct {
 	Expires int64  `json:"expires"`
 	Path    string `json:"path"`
 	Token   string `json:"token"`
+}
+
+// CharacterBakeStatusEnum defines model for CharacterBakeStatusEnum.
+type CharacterBakeStatusEnum string
+
+// CharacterDTO defines model for CharacterDTO.
+type CharacterDTO struct {
+	BakeStatus CharacterBakeStatusEnum `json:"bakeStatus"`
+
+	// Code The mugon-characters code; the source of truth, the files are baked from it.
+	Code string `json:"code"`
+
+	// LibraryVersion The character library version the files were baked with.
+	LibraryVersion *int64 `json:"libraryVersion,omitempty"`
+
+	// ModelUrl Signed URL of the baked glTF (glb). The default character's until the first bake is done.
+	ModelUrl string `json:"modelUrl"`
+
+	// MugshotUrl Signed URL of the baked mugshot (webp). The default character's until the first bake is done.
+	MugshotUrl string `json:"mugshotUrl"`
 }
 
 // CreateApiKeyRequest defines model for CreateApiKeyRequest.
@@ -1385,11 +537,6 @@ type GameVersionSettingsItemDTO struct {
 // GameVisibilityEnum defines model for GameVisibilityEnum.
 type GameVisibilityEnum string
 
-// GeneralOptionsDTO defines model for GeneralOptionsDTO.
-type GeneralOptionsDTO struct {
-	Seed openapi_types.UUID `json:"seed"`
-}
-
 // GetGameVersionUploadUrlsRequest defines model for GetGameVersionUploadUrlsRequest.
 type GetGameVersionUploadUrlsRequest struct {
 	FileMetadata  []FileUploadMetadataDTO `json:"fileMetadata"`
@@ -1465,6 +612,13 @@ type Pagination struct {
 	PageSize int32 `json:"pageSize"`
 }
 
+// PlayerCharacterDTO defines model for PlayerCharacterDTO.
+type PlayerCharacterDTO struct {
+	Code       string `json:"code"`
+	ModelUrl   string `json:"modelUrl"`
+	MugshotUrl string `json:"mugshotUrl"`
+}
+
 // PostAuthGuestResponseBody defines model for PostAuthGuestResponseBody.
 type PostAuthGuestResponseBody struct {
 	Jwt          string  `json:"jwt"`
@@ -1514,7 +668,12 @@ type SendDirectionEnum string
 
 // ServerUserEventDTO defines model for ServerUserEventDTO.
 type ServerUserEventDTO struct {
-	Created           *int64                             `json:"created,omitempty"`
+	CharacterBaked *CharacterDTO       `json:"characterBaked,omitempty"`
+	Created        *int64              `json:"created,omitempty"`
+	FromCharacter  *PlayerCharacterDTO `json:"fromCharacter,omitempty"`
+
+	// FromDisplayName The sender's display name, set by the backend on signaling events so the receiving player's game can show it. Never taken from the request.
+	FromDisplayName   *string                            `json:"fromDisplayName,omitempty"`
 	FromIdentityId    openapi_types.UUID                 `json:"fromIdentityId"`
 	Id                string                             `json:"id"`
 	LobbyUpdated      *ServerUserLobbyUpdatedEventDTO    `json:"lobbyUpdated,omitempty"`
@@ -1530,19 +689,19 @@ type ServerUserLobbyUpdatedEventDTO struct {
 
 // ServerUserNewFriendInviteEventDTO defines model for ServerUserNewFriendInviteEventDTO.
 type ServerUserNewFriendInviteEventDTO struct {
-	InviteId           string    `json:"inviteId"`
-	InviterAvatar      AvatarDTO `json:"inviterAvatar"`
-	InviterDisplayName string    `json:"inviterDisplayName"`
-	InviterId          string    `json:"inviterId"`
+	InviteId           string `json:"inviteId"`
+	InviterDisplayName string `json:"inviterDisplayName"`
+	InviterId          string `json:"inviterId"`
+	InviterMugshotUrl  string `json:"inviterMugshotUrl"`
 }
 
 // ServerUserNewLobbyInviteEventDTO defines model for ServerUserNewLobbyInviteEventDTO.
 type ServerUserNewLobbyInviteEventDTO struct {
-	InviteId           string    `json:"inviteId"`
-	InviterAvatar      AvatarDTO `json:"inviterAvatar"`
-	InviterDisplayName string    `json:"inviterDisplayName"`
-	InviterId          string    `json:"inviterId"`
-	LobbyId            string    `json:"lobbyId"`
+	InviteId           string `json:"inviteId"`
+	InviterDisplayName string `json:"inviterDisplayName"`
+	InviterId          string `json:"inviterId"`
+	InviterMugshotUrl  string `json:"inviterMugshotUrl"`
+	LobbyId            string `json:"lobbyId"`
 }
 
 // SignalingCandidateDTO defines model for SignalingCandidateDTO.
@@ -1577,29 +736,6 @@ type StartLobbyRequest struct {
 
 // ThumbnailOrientationEnum defines model for ThumbnailOrientationEnum.
 type ThumbnailOrientationEnum string
-
-// ThumbsOptionsDTO defines model for ThumbsOptionsDTO.
-type ThumbsOptionsDTO struct {
-	BackgroundColor *ThumbsOptionsDTOBackgroundColor `json:"backgroundColor,omitempty"`
-	Eyes            *ThumbsOptionsDTOEyes            `json:"eyes,omitempty"`
-	EyesColor       *string                          `json:"eyesColor,omitempty"`
-	Face            *ThumbsOptionsDTOFace            `json:"face,omitempty"`
-	Mouth           *ThumbsOptionsDTOMouth           `json:"mouth,omitempty"`
-	MouthColor      *string                          `json:"mouthColor,omitempty"`
-	ShapeColor      *string                          `json:"shapeColor,omitempty"`
-}
-
-// ThumbsOptionsDTOBackgroundColor defines model for ThumbsOptionsDTO.BackgroundColor.
-type ThumbsOptionsDTOBackgroundColor string
-
-// ThumbsOptionsDTOEyes defines model for ThumbsOptionsDTO.Eyes.
-type ThumbsOptionsDTOEyes string
-
-// ThumbsOptionsDTOFace defines model for ThumbsOptionsDTO.Face.
-type ThumbsOptionsDTOFace string
-
-// ThumbsOptionsDTOMouth defines model for ThumbsOptionsDTO.Mouth.
-type ThumbsOptionsDTOMouth string
 
 // UpdateFriendInviteRequest defines model for UpdateFriendInviteRequest.
 type UpdateFriendInviteRequest struct {
@@ -1643,12 +779,9 @@ type UpdateLobbyRequest struct {
 	SettingValues *[]LobbySettingValueDTO `json:"settingValues,omitempty"`
 }
 
-// UpdateUserAvatarRequest defines model for UpdateUserAvatarRequest.
-type UpdateUserAvatarRequest struct {
-	Avataaars *AvataaarsOptionsDTO `json:"avataaars,omitempty"`
-	Bottts    *BotttsOptionsDTO    `json:"bottts,omitempty"`
-	General   *GeneralOptionsDTO   `json:"general,omitempty"`
-	Thumbs    *ThumbsOptionsDTO    `json:"thumbs,omitempty"`
+// UpdateUserCharacterRequest defines model for UpdateUserCharacterRequest.
+type UpdateUserCharacterRequest struct {
+	Code string `json:"code"`
 }
 
 // UpdateUserRequest defines model for UpdateUserRequest.
@@ -1703,8 +836,18 @@ type ApiKeysResponse struct {
 	Total   *int32      `json:"total,omitempty"`
 }
 
-// AvatarResponse defines model for AvatarResponse.
-type AvatarResponse = AvatarDTO
+// CharacterEditorResponse defines model for CharacterEditorResponse.
+type CharacterEditorResponse struct {
+	// BaseUrl Directory of the current editor build, without a token and without a trailing slash.
+	BaseUrl  string      `json:"baseUrl"`
+	CdnToken CdnTokenDTO `json:"cdnToken"`
+
+	// TotalBytes Total size of the build's files, for a loading percentage; absent when unknown.
+	TotalBytes *int64 `json:"totalBytes,omitempty"`
+}
+
+// CharacterResponse defines model for CharacterResponse.
+type CharacterResponse = CharacterDTO
 
 // FriendshipResponse defines model for FriendshipResponse.
 type FriendshipResponse struct {
@@ -1965,8 +1108,8 @@ type GetUserParams struct {
 	WithPersonalInfo bool                `form:"withPersonalInfo" json:"withPersonalInfo"`
 }
 
-// GetUserAvatarParams defines parameters for GetUserAvatar.
-type GetUserAvatarParams struct {
+// GetUserCharacterParams defines parameters for GetUserCharacter.
+type GetUserCharacterParams struct {
 	UserId openapi_types.UUID `form:"userId" json:"userId"`
 }
 
@@ -2055,8 +1198,8 @@ type UpdateUserJSONRequestBody = UpdateUserRequest
 // PostUserJSONRequestBody defines body for PostUser for application/json ContentType.
 type PostUserJSONRequestBody = PostUserRequest
 
-// UpdateUserAvatarJSONRequestBody defines body for UpdateUserAvatar for application/json ContentType.
-type UpdateUserAvatarJSONRequestBody = UpdateUserAvatarRequest
+// UpdateUserCharacterJSONRequestBody defines body for UpdateUserCharacter for application/json ContentType.
+type UpdateUserCharacterJSONRequestBody = UpdateUserCharacterRequest
 
 // AddRoleToUserJSONRequestBody defines body for AddRoleToUser for application/json ContentType.
 type AddRoleToUserJSONRequestBody = AddRoleToUserRequest
@@ -2289,6 +1432,9 @@ type ClientInterface interface {
 	// GetRoleAssignmentsManagementView request
 	GetRoleAssignmentsManagementView(ctx context.Context, params *GetRoleAssignmentsManagementViewParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetCharacterEditor request
+	GetCharacterEditor(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteUser request
 	DeleteUser(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -2305,13 +1451,13 @@ type ClientInterface interface {
 
 	PostUser(ctx context.Context, body PostUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetUserAvatar request
-	GetUserAvatar(ctx context.Context, params *GetUserAvatarParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// GetUserCharacter request
+	GetUserCharacter(ctx context.Context, params *GetUserCharacterParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateUserAvatarWithBody request with any body
-	UpdateUserAvatarWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// UpdateUserCharacterWithBody request with any body
+	UpdateUserCharacterWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	UpdateUserAvatar(ctx context.Context, body UpdateUserAvatarJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateUserCharacter(ctx context.Context, body UpdateUserCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RemoveRoleFromUser request
 	RemoveRoleFromUser(ctx context.Context, params *RemoveRoleFromUserParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3024,6 +2170,18 @@ func (c *Client) GetRoleAssignmentsManagementView(ctx context.Context, params *G
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetCharacterEditor(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCharacterEditorRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) DeleteUser(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteUserRequest(c.Server)
 	if err != nil {
@@ -3096,8 +2254,8 @@ func (c *Client) PostUser(ctx context.Context, body PostUserJSONRequestBody, req
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetUserAvatar(ctx context.Context, params *GetUserAvatarParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetUserAvatarRequest(c.Server, params)
+func (c *Client) GetUserCharacter(ctx context.Context, params *GetUserCharacterParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetUserCharacterRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -3108,8 +2266,8 @@ func (c *Client) GetUserAvatar(ctx context.Context, params *GetUserAvatarParams,
 	return c.Client.Do(req)
 }
 
-func (c *Client) UpdateUserAvatarWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateUserAvatarRequestWithBody(c.Server, contentType, body)
+func (c *Client) UpdateUserCharacterWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUserCharacterRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -3120,8 +2278,8 @@ func (c *Client) UpdateUserAvatarWithBody(ctx context.Context, contentType strin
 	return c.Client.Do(req)
 }
 
-func (c *Client) UpdateUserAvatar(ctx context.Context, body UpdateUserAvatarJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateUserAvatarRequest(c.Server, body)
+func (c *Client) UpdateUserCharacter(ctx context.Context, body UpdateUserCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUserCharacterRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5230,6 +4388,33 @@ func NewGetRoleAssignmentsManagementViewRequest(server string, params *GetRoleAs
 	return req, nil
 }
 
+// NewGetCharacterEditorRequest generates requests for GetCharacterEditor
+func NewGetCharacterEditorRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/platform/characterEditor")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteUserRequest generates requests for DeleteUser
 func NewDeleteUserRequest(server string) (*http.Request, error) {
 	var err error
@@ -5410,8 +4595,8 @@ func NewPostUserRequestWithBody(server string, contentType string, body io.Reade
 	return req, nil
 }
 
-// NewGetUserAvatarRequest generates requests for GetUserAvatar
-func NewGetUserAvatarRequest(server string, params *GetUserAvatarParams) (*http.Request, error) {
+// NewGetUserCharacterRequest generates requests for GetUserCharacter
+func NewGetUserCharacterRequest(server string, params *GetUserCharacterParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -5419,7 +4604,7 @@ func NewGetUserAvatarRequest(server string, params *GetUserAvatarParams) (*http.
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/user/avatar")
+	operationPath := fmt.Sprintf("/user/character")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -5455,19 +4640,19 @@ func NewGetUserAvatarRequest(server string, params *GetUserAvatarParams) (*http.
 	return req, nil
 }
 
-// NewUpdateUserAvatarRequest calls the generic UpdateUserAvatar builder with application/json body
-func NewUpdateUserAvatarRequest(server string, body UpdateUserAvatarJSONRequestBody) (*http.Request, error) {
+// NewUpdateUserCharacterRequest calls the generic UpdateUserCharacter builder with application/json body
+func NewUpdateUserCharacterRequest(server string, body UpdateUserCharacterJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateUserAvatarRequestWithBody(server, "application/json", bodyReader)
+	return NewUpdateUserCharacterRequestWithBody(server, "application/json", bodyReader)
 }
 
-// NewUpdateUserAvatarRequestWithBody generates requests for UpdateUserAvatar with any type of body
-func NewUpdateUserAvatarRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewUpdateUserCharacterRequestWithBody generates requests for UpdateUserCharacter with any type of body
+func NewUpdateUserCharacterRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -5475,7 +4660,7 @@ func NewUpdateUserAvatarRequestWithBody(server string, contentType string, body 
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/user/avatar")
+	operationPath := fmt.Sprintf("/user/character")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -5485,7 +4670,7 @@ func NewUpdateUserAvatarRequestWithBody(server string, contentType string, body 
 		return nil, err
 	}
 
-	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -5964,6 +5149,9 @@ type ClientWithResponsesInterface interface {
 	// GetRoleAssignmentsManagementViewWithResponse request
 	GetRoleAssignmentsManagementViewWithResponse(ctx context.Context, params *GetRoleAssignmentsManagementViewParams, reqEditors ...RequestEditorFn) (*GetRoleAssignmentsManagementViewHttpResponse, error)
 
+	// GetCharacterEditorWithResponse request
+	GetCharacterEditorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCharacterEditorHttpResponse, error)
+
 	// DeleteUserWithResponse request
 	DeleteUserWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteUserHttpResponse, error)
 
@@ -5980,13 +5168,13 @@ type ClientWithResponsesInterface interface {
 
 	PostUserWithResponse(ctx context.Context, body PostUserJSONRequestBody, reqEditors ...RequestEditorFn) (*PostUserHttpResponse, error)
 
-	// GetUserAvatarWithResponse request
-	GetUserAvatarWithResponse(ctx context.Context, params *GetUserAvatarParams, reqEditors ...RequestEditorFn) (*GetUserAvatarHttpResponse, error)
+	// GetUserCharacterWithResponse request
+	GetUserCharacterWithResponse(ctx context.Context, params *GetUserCharacterParams, reqEditors ...RequestEditorFn) (*GetUserCharacterHttpResponse, error)
 
-	// UpdateUserAvatarWithBodyWithResponse request with any body
-	UpdateUserAvatarWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserAvatarHttpResponse, error)
+	// UpdateUserCharacterWithBodyWithResponse request with any body
+	UpdateUserCharacterWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserCharacterHttpResponse, error)
 
-	UpdateUserAvatarWithResponse(ctx context.Context, body UpdateUserAvatarJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserAvatarHttpResponse, error)
+	UpdateUserCharacterWithResponse(ctx context.Context, body UpdateUserCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserCharacterHttpResponse, error)
 
 	// RemoveRoleFromUserWithResponse request
 	RemoveRoleFromUserWithResponse(ctx context.Context, params *RemoveRoleFromUserParams, reqEditors ...RequestEditorFn) (*RemoveRoleFromUserHttpResponse, error)
@@ -6851,6 +6039,28 @@ func (r GetRoleAssignmentsManagementViewHttpResponse) StatusCode() int {
 	return 0
 }
 
+type GetCharacterEditorHttpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CharacterEditorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCharacterEditorHttpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCharacterEditorHttpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type DeleteUserHttpResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6938,14 +6148,14 @@ func (r PostUserHttpResponse) StatusCode() int {
 	return 0
 }
 
-type GetUserAvatarHttpResponse struct {
+type GetUserCharacterHttpResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *AvatarResponse
+	JSON200      *CharacterResponse
 }
 
 // Status returns HTTPResponse.Status
-func (r GetUserAvatarHttpResponse) Status() string {
+func (r GetUserCharacterHttpResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -6953,21 +6163,21 @@ func (r GetUserAvatarHttpResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetUserAvatarHttpResponse) StatusCode() int {
+func (r GetUserCharacterHttpResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
 }
 
-type UpdateUserAvatarHttpResponse struct {
+type UpdateUserCharacterHttpResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *AvatarResponse
+	JSON200      *CharacterResponse
 }
 
 // Status returns HTTPResponse.Status
-func (r UpdateUserAvatarHttpResponse) Status() string {
+func (r UpdateUserCharacterHttpResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -6975,7 +6185,7 @@ func (r UpdateUserAvatarHttpResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r UpdateUserAvatarHttpResponse) StatusCode() int {
+func (r UpdateUserCharacterHttpResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -7571,6 +6781,15 @@ func (c *ClientWithResponses) GetRoleAssignmentsManagementViewWithResponse(ctx c
 	return ParseGetRoleAssignmentsManagementViewHttpResponse(rsp)
 }
 
+// GetCharacterEditorWithResponse request returning *GetCharacterEditorHttpResponse
+func (c *ClientWithResponses) GetCharacterEditorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetCharacterEditorHttpResponse, error) {
+	rsp, err := c.GetCharacterEditor(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCharacterEditorHttpResponse(rsp)
+}
+
 // DeleteUserWithResponse request returning *DeleteUserHttpResponse
 func (c *ClientWithResponses) DeleteUserWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteUserHttpResponse, error) {
 	rsp, err := c.DeleteUser(ctx, reqEditors...)
@@ -7623,30 +6842,30 @@ func (c *ClientWithResponses) PostUserWithResponse(ctx context.Context, body Pos
 	return ParsePostUserHttpResponse(rsp)
 }
 
-// GetUserAvatarWithResponse request returning *GetUserAvatarHttpResponse
-func (c *ClientWithResponses) GetUserAvatarWithResponse(ctx context.Context, params *GetUserAvatarParams, reqEditors ...RequestEditorFn) (*GetUserAvatarHttpResponse, error) {
-	rsp, err := c.GetUserAvatar(ctx, params, reqEditors...)
+// GetUserCharacterWithResponse request returning *GetUserCharacterHttpResponse
+func (c *ClientWithResponses) GetUserCharacterWithResponse(ctx context.Context, params *GetUserCharacterParams, reqEditors ...RequestEditorFn) (*GetUserCharacterHttpResponse, error) {
+	rsp, err := c.GetUserCharacter(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetUserAvatarHttpResponse(rsp)
+	return ParseGetUserCharacterHttpResponse(rsp)
 }
 
-// UpdateUserAvatarWithBodyWithResponse request with arbitrary body returning *UpdateUserAvatarHttpResponse
-func (c *ClientWithResponses) UpdateUserAvatarWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserAvatarHttpResponse, error) {
-	rsp, err := c.UpdateUserAvatarWithBody(ctx, contentType, body, reqEditors...)
+// UpdateUserCharacterWithBodyWithResponse request with arbitrary body returning *UpdateUserCharacterHttpResponse
+func (c *ClientWithResponses) UpdateUserCharacterWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUserCharacterHttpResponse, error) {
+	rsp, err := c.UpdateUserCharacterWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUpdateUserAvatarHttpResponse(rsp)
+	return ParseUpdateUserCharacterHttpResponse(rsp)
 }
 
-func (c *ClientWithResponses) UpdateUserAvatarWithResponse(ctx context.Context, body UpdateUserAvatarJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserAvatarHttpResponse, error) {
-	rsp, err := c.UpdateUserAvatar(ctx, body, reqEditors...)
+func (c *ClientWithResponses) UpdateUserCharacterWithResponse(ctx context.Context, body UpdateUserCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUserCharacterHttpResponse, error) {
+	rsp, err := c.UpdateUserCharacter(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUpdateUserAvatarHttpResponse(rsp)
+	return ParseUpdateUserCharacterHttpResponse(rsp)
 }
 
 // RemoveRoleFromUserWithResponse request returning *RemoveRoleFromUserHttpResponse
@@ -8607,6 +7826,32 @@ func ParseGetRoleAssignmentsManagementViewHttpResponse(rsp *http.Response) (*Get
 	return response, nil
 }
 
+// ParseGetCharacterEditorHttpResponse parses an HTTP response from a GetCharacterEditorWithResponse call
+func ParseGetCharacterEditorHttpResponse(rsp *http.Response) (*GetCharacterEditorHttpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCharacterEditorHttpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CharacterEditorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteUserHttpResponse parses an HTTP response from a DeleteUserWithResponse call
 func ParseDeleteUserHttpResponse(rsp *http.Response) (*DeleteUserHttpResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -8701,22 +7946,22 @@ func ParsePostUserHttpResponse(rsp *http.Response) (*PostUserHttpResponse, error
 	return response, nil
 }
 
-// ParseGetUserAvatarHttpResponse parses an HTTP response from a GetUserAvatarWithResponse call
-func ParseGetUserAvatarHttpResponse(rsp *http.Response) (*GetUserAvatarHttpResponse, error) {
+// ParseGetUserCharacterHttpResponse parses an HTTP response from a GetUserCharacterWithResponse call
+func ParseGetUserCharacterHttpResponse(rsp *http.Response) (*GetUserCharacterHttpResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetUserAvatarHttpResponse{
+	response := &GetUserCharacterHttpResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AvatarResponse
+		var dest CharacterResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -8727,22 +7972,22 @@ func ParseGetUserAvatarHttpResponse(rsp *http.Response) (*GetUserAvatarHttpRespo
 	return response, nil
 }
 
-// ParseUpdateUserAvatarHttpResponse parses an HTTP response from a UpdateUserAvatarWithResponse call
-func ParseUpdateUserAvatarHttpResponse(rsp *http.Response) (*UpdateUserAvatarHttpResponse, error) {
+// ParseUpdateUserCharacterHttpResponse parses an HTTP response from a UpdateUserCharacterWithResponse call
+func ParseUpdateUserCharacterHttpResponse(rsp *http.Response) (*UpdateUserCharacterHttpResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &UpdateUserAvatarHttpResponse{
+	response := &UpdateUserCharacterHttpResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AvatarResponse
+		var dest CharacterResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

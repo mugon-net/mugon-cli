@@ -170,6 +170,20 @@ func findFreePort(startPort int) (net.Listener, int, error) {
 	return nil, 0, fmt.Errorf("no free port found in range %d-%d", startPort, startPort+99)
 }
 
+func serveDefaultCharacterFile(w http.ResponseWriter, name string) {
+	content, ok := templates.DefaultCharacterFile(name)
+	if !ok {
+		http.Error(w, "not found", http.StatusNotFound)
+		return
+	}
+	contentType := "model/gltf-binary"
+	if name == templates.DefaultCharacterMugshotFile {
+		contentType = "image/webp"
+	}
+	w.Header().Set("Content-Type", contentType)
+	_, _ = w.Write(content)
+}
+
 func ExecuteDevCommand(ctx context.Context, c *cli.Command) error {
 	globalConfig := model.GetGlobalConfig(ctx)
 	projectConfig := model.GetProjectConfig(ctx)
@@ -189,7 +203,12 @@ func ExecuteDevCommand(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 
-	parentframeFS, err := templates.ParentframeFileSystem(*projectConfig, mainPort, gameFramePort, webrtcPort)
+	characterFilesLn, characterFilesPort, err := findFreePort(webrtcPort + 1)
+	if err != nil {
+		return err
+	}
+
+	parentframeFS, err := templates.ParentframeFileSystem(*projectConfig, mainPort, gameFramePort, webrtcPort, characterFilesPort)
 	if err != nil {
 		return fmt.Errorf("failed to load parentframe: %w", err)
 	}
@@ -211,8 +230,8 @@ func ExecuteDevCommand(ctx context.Context, c *cli.Command) error {
 				"Content-Security-Policy",
 				"default-src 'none'; "+
 					fmt.Sprintf("script-src   http://%v:%v/ 'unsafe-inline' 'wasm-unsafe-eval'; ", host, gameFramePort)+
-					fmt.Sprintf("connect-src  http://%v:%v/; ", host, gameFramePort)+
-					fmt.Sprintf("img-src      http://%v:%v/; ", host, gameFramePort)+
+					fmt.Sprintf("connect-src  http://%v:%v/ http://%v:%v/; ", host, gameFramePort, host, characterFilesPort)+
+					fmt.Sprintf("img-src      http://%v:%v/ http://%v:%v/; ", host, gameFramePort, host, characterFilesPort)+
 					fmt.Sprintf("style-src    http://%v:%v/ 'unsafe-inline'; ", host, gameFramePort)+
 					fmt.Sprintf("font-src     http://%v:%v/; ", host, gameFramePort)+
 					fmt.Sprintf("media-src    http://%v:%v/; ", host, gameFramePort)+
@@ -223,6 +242,15 @@ func ExecuteDevCommand(ctx context.Context, c *cli.Command) error {
 					"sandbox allow-scripts allow-pointer-lock;")
 			w.Header().Set("Access-Control-Allow-Origin", "*")
 			childframeHandler.ServeHTTP(w, r)
+		}),
+	}
+
+	// Stands in for the CDN the platform's character files come from; its origin is the only one besides the
+	// game's own that the game frame's CSP allows.
+	characterFilesServer := &http.Server{
+		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+			serveDefaultCharacterFile(w, strings.TrimPrefix(r.URL.Path, "/character/"))
 		}),
 	}
 
@@ -268,9 +296,10 @@ func ExecuteDevCommand(ctx context.Context, c *cli.Command) error {
 		_ = mainServer.Shutdown(shutdownCtx)
 		_ = childframeServer.Shutdown(shutdownCtx)
 		_ = webrtcServer.Shutdown(shutdownCtx)
+		_ = characterFilesServer.Shutdown(shutdownCtx)
 	}()
 
-	errCh := make(chan error, 3)
+	errCh := make(chan error, 4)
 	go func() {
 		if err := mainServer.Serve(mainLn); err != nil && err != http.ErrServerClosed {
 			errCh <- err
@@ -278,6 +307,11 @@ func ExecuteDevCommand(ctx context.Context, c *cli.Command) error {
 	}()
 	go func() {
 		if err := childframeServer.Serve(childframeLn); err != nil && err != http.ErrServerClosed {
+			errCh <- err
+		}
+	}()
+	go func() {
+		if err := characterFilesServer.Serve(characterFilesLn); err != nil && err != http.ErrServerClosed {
 			errCh <- err
 		}
 	}()

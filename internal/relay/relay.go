@@ -18,6 +18,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"regexp"
 	"sync"
 
 	"github.com/google/uuid"
@@ -34,8 +35,14 @@ const (
 // maxNameLength is the longest display name the platform accepts.
 const maxNameLength = 32
 
+// maxCharacterCodeLength and characterCodeEnvelope are the platform's checks on a character code.
+const maxCharacterCodeLength = 1024
+
+var characterCodeEnvelope = regexp.MustCompile(`^MC[A-Za-z0-9_-]+$`)
+
 // A frame is [type][player id][payload]. The payload of a framePlayerConnected
-// is the new player's display name; for frameData it is the data.
+// is the JSON of a playerInfo (the new player's display name and character code);
+// for frameData it is the data.
 type frameType byte
 
 const (
@@ -87,6 +94,12 @@ func decodeFrame(data []byte) (frameType, uuid.UUID, []byte, error) {
 	return frameType(data[0]), id, data[1+uuidLen:], nil
 }
 
+// playerInfo is what the relay tells others about a player. Character is empty when the player brought no code.
+type playerInfo struct {
+	Name      string `json:"name"`
+	Character string `json:"character"`
+}
+
 type channel struct {
 	dc      *webrtc.DataChannel
 	ready   bool
@@ -94,10 +107,11 @@ type channel struct {
 }
 
 type player struct {
-	id   uuid.UUID
-	name string
-	role role
-	pc   *webrtc.PeerConnection
+	id        uuid.UUID
+	name      string
+	character string
+	role      role
+	pc        *webrtc.PeerConnection
 	// settings are the values the server player started the game with, which
 	// clients fetch from /settings before they launch.
 	settings json.RawMessage
@@ -180,6 +194,8 @@ type offerRequest struct {
 	Role string `json:"role"`
 	// Name is the player's display name; empty gets a generated one.
 	Name string `json:"name,omitempty"`
+	// Character is the player's character code; empty means none (the parentframe then shows the default).
+	Character string `json:"character,omitempty"`
 	// Settings are only read from a server; a client's are ignored.
 	Settings json.RawMessage `json:"settings,omitempty"`
 }
@@ -188,8 +204,11 @@ type offerResponse struct {
 	SDP            string `json:"sdp"`
 	PlayerID       string `json:"playerId"`
 	Name           string `json:"name"`
+	Character      string `json:"character"`
 	ServerPlayerID string `json:"serverPlayerId,omitempty"`
 	ServerName     string `json:"serverName,omitempty"`
+	// ServerCharacter is the server player's character code, empty when it has none.
+	ServerCharacter string `json:"serverCharacter"`
 }
 
 type settingsResponse struct {
@@ -291,13 +310,18 @@ func (r *Relay) handleOffer(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
+	if body.Character != "" && (len(body.Character) > maxCharacterCodeLength || !characterCodeEnvelope.MatchString(body.Character)) {
+		http.Error(w, "character must be a character code", http.StatusBadRequest)
+		return
+	}
+
 	pc, err := webrtc.NewPeerConnection(webrtc.Configuration{})
 	if err != nil {
 		http.Error(w, fmt.Sprintf("failed to create peer connection: %v", err), http.StatusInternalServerError)
 		return
 	}
 
-	p := &player{id: uuid.New(), name: r.nameFor(body.Name), role: playerRole, pc: pc}
+	p := &player{id: uuid.New(), name: r.nameFor(body.Name), character: body.Character, role: playerRole, pc: pc}
 	if playerRole == roleServer {
 		p.settings = body.Settings
 	} else {
@@ -352,9 +376,10 @@ func (r *Relay) handleOffer(w http.ResponseWriter, req *http.Request) {
 	<-gatherComplete
 
 	resp := offerResponse{
-		SDP:      pc.LocalDescription().SDP,
-		PlayerID: p.id.String(),
-		Name:     p.name,
+		SDP:       pc.LocalDescription().SDP,
+		PlayerID:  p.id.String(),
+		Name:      p.name,
+		Character: p.character,
 	}
 
 	r.mu.Lock()
@@ -371,12 +396,14 @@ func (r *Relay) handleOffer(w http.ResponseWriter, req *http.Request) {
 		if r.serverPlayer != nil {
 			resp.ServerPlayerID = r.serverPlayer.id.String()
 			resp.ServerName = r.serverPlayer.name
+			resp.ServerCharacter = r.serverPlayer.character
 		}
 		r.mu.Unlock()
 	}
 
 	if playerRole == roleClient {
-		r.notifyServer(framePlayerConnected, p.id, []byte(p.name))
+		info, _ := json.Marshal(playerInfo{Name: p.name, Character: p.character})
+		r.notifyServer(framePlayerConnected, p.id, info)
 	}
 
 	w.Header().Set("Content-Type", "application/json")

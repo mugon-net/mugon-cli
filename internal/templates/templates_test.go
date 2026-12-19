@@ -3,6 +3,7 @@ package templates
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -90,5 +91,24 @@ func TestBevyTemplateHasADevAndAReleaseBuildCommand(t *testing.T) {
 	}
 	if !strings.Contains(scopes[""], "--profile release-lto") || !strings.Contains(scopes[""], "release-lto/game.wasm") {
 		t.Errorf("default build command must use the release-lto profile: %q", scopes[""])
+	}
+}
+
+func TestDefaultCharacterMatchesTheBackend(t *testing.T) {
+	config, err := os.ReadFile("../../../../services/backend/internal/config/config.go")
+	if err != nil {
+		t.Skip("the backend is not part of this checkout")
+	}
+	match := regexp.MustCompile(`const FallbackDefaultCharacterCode = "([^"]*)"`).FindSubmatch(config)
+	if match == nil {
+		t.Fatal("FallbackDefaultCharacterCode not found in the backend config")
+	}
+	if got := DefaultCharacterCode(); got != string(match[1]) {
+		t.Fatalf("default.code differs from the backend's default character; run scripts/gen-default-character.sh")
+	}
+	for _, name := range []string{DefaultCharacterModelFile, DefaultCharacterMugshotFile} {
+		if content, ok := DefaultCharacterFile(name); !ok || len(content) == 0 {
+			t.Fatalf("%s is missing or empty", name)
+		}
 	}
 }
